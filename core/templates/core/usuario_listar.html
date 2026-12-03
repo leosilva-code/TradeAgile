@@ -1,0 +1,33 @@
+{% extends 'base.html' %}
+{% block content %}
+<h2>Usuários do Sistema</h2>
+
+<table>
+    <thead>
+        <tr>
+            <th>ID</th>
+            <th>Usuário</th>
+            <th>Data de Registro</th>
+            <th>Último Login</th>
+            <th>Status</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for usuario in usuarios %}
+        <tr>
+            <td>{{ usuario.id }}</td>
+            <td>{{ usuario.username }}</td>
+            <td>{{ usuario.date_joined|date:"d/m/Y" }}</td>
+            <td>{{ usuario.last_login|date:"d/m/Y H:i"|default:"Nunca logou" }}</td>
+            <td>
+                {% if usuario.is_active %}
+                    Ativo
+                {% else %}
+                    Inativo
+                {% endif %}
+            </td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% endblock %}
